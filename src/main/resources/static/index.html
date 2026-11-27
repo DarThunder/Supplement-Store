@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F5F4F1"><title>Supplement Store — Administración</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/styles.css"><script src="/js/app.js" defer></script>
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#inicio" aria-label="Supplement Store, inicio"><span class="brand-mark" data-icon="brand"></span><span class="brand-word">supplement<span>store.</span><small>GESTIÓN COMERCIAL</small></span></a>
+  <div class="workspace"><span class="workspace-icon" data-icon="store"></span><div><strong>Mi tienda</strong><small>Espacio de trabajo</small></div><span class="workspace-tail" data-icon="chevrons"></span></div>
+  <nav aria-label="Navegación principal" id="nav">
+    <p class="nav-label">GENERAL</p>
+    <a href="#inicio" data-page="inicio"><span data-icon="dashboard"></span>Resumen</a>
+    <p class="nav-label">OPERACIONES</p>
+    <a href="#productos" data-page="productos"><span data-icon="box"></span>Productos</a>
+    <a href="#categorias" data-page="categorias"><span data-icon="layers"></span>Categorías<span class="nav-count" id="nav-count">—</span></a>
+    <a href="#inventario" data-page="inventario"><span data-icon="warehouse"></span>Inventario</a>
+    <a href="#ventas" data-page="ventas"><span data-icon="cart"></span>Punto de venta</a>
+    <a href="#historial" data-page="historial"><span data-icon="receipt"></span>Historial de ventas</a>
+    <p class="nav-label">ANÁLISIS</p>
+    <a href="#reportes" data-page="reportes"><span data-icon="chart"></span>Reportes</a>
+  </nav>
+  <div class="sidebar-bottom"><div class="connection"><span id="status-dot" class="status-dot"></span><div><strong id="connection-label">Conectando</strong><small id="connection-detail">API de categorías</small></div><button class="icon-button" id="retry" title="Actualizar conexión" aria-label="Actualizar conexión" data-icon="refresh"></button></div><div class="profile"><span class="avatar">SS</span><div><strong>Administración</strong><small>Supplement Store</small></div></div></div>
+</aside>
+<div class="overlay" id="overlay" hidden></div>
+<div class="workspace-main">
+<header class="topbar"><div class="breadcrumbs"><button class="icon-button mobile-toggle" id="mobile-toggle" aria-label="Abrir menú" aria-expanded="false" data-icon="menu"></button><span class="crumb-home" data-icon="store"></span><span>Administración</span><span data-icon="chevron"></span><strong id="breadcrumb">Resumen</strong></div><div class="top-actions"><button class="search-trigger" id="open-search"><span data-icon="search"></span><span>Buscar categorías</span><kbd>⌘ K</kbd></button><span class="top-separator"></span><span class="top-date" id="top-date"></span></div></header>
+<main id="main" tabindex="-1"></main>
+<footer class="footer"><span>Supplement Store <span class="footer-divider">/</span> Sistema de gestión comercial</span><span>Inventario y punto de venta</span></footer>
+</div></div>
+<dialog id="category-dialog" class="dialog"><form id="category-form"><div class="dialog-header"><div><p class="eyebrow">CATÁLOGO</p><h2 id="category-dialog-title">Nueva categoría</h2><p class="muted">Organiza los productos de tu tienda.</p></div><button type="button" class="icon-button" data-close="category-dialog" aria-label="Cerrar" data-icon="x"></button></div><div class="dialog-body"><label for="cat-name">Nombre de la categoría <span aria-hidden="true">*</span></label><input id="cat-name" maxlength="100" required placeholder="Ej. Proteínas"><label for="cat-desc">Descripción <span class="optional">Opcional</span></label><textarea id="cat-desc" rows="4" placeholder="Describe qué productos agrupa esta categoría."></textarea><p id="form-error" class="message" role="alert" hidden></p></div><div class="dialog-footer"><button class="button secondary" type="button" data-close="category-dialog">Cancelar</button><button class="button primary" id="save-category" type="submit">Guardar categoría</button></div></form></dialog>
+<dialog id="delete-dialog" class="dialog"><div class="dialog-header"><div><p class="eyebrow">CATÁLOGO</p><h2>Eliminar categoría</h2></div><button class="icon-button" data-close="delete-dialog" aria-label="Cerrar" data-icon="x"></button></div><div class="dialog-body"><p id="delete-message"></p><p class="muted">Esta acción no se puede deshacer. Si hay productos asociados, la base de datos puede impedir la eliminación.</p><p id="delete-error" class="message" role="alert" hidden></p></div><div class="dialog-footer"><button class="button secondary" data-close="delete-dialog">Cancelar</button><button class="button primary" id="confirm-delete">Eliminar categoría</button></div></dialog>
+<dialog id="search-dialog" class="dialog search-dialog"><div class="dialog-header"><h2>Buscar categorías</h2><button class="icon-button" data-close="search-dialog" aria-label="Cerrar" data-icon="x"></button></div><div class="dialog-body"><label class="sr-only" for="global-search">Nombre o descripción</label><div class="input-icon"><span data-icon="search"></span><input id="global-search" placeholder="Escribe un nombre o descripción…"></div><div id="global-results" class="global-results"></div></div></dialog>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body></html>
